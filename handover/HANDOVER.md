@@ -48,7 +48,7 @@ dørene (se `nokkel/docs/hw/`).
 ## Etapper
 
 1. **Etappe 0 — skjelett:** velg port, compose med `enhetsnett` (ekstern)
-   og `drengr-nett`/`rutr-nett`, tomt enhetsregister, helsesjekk.
+   og `drengr-nett` (slik `rutr-gateway` når drengen), tomt enhetsregister, helsesjekk.
    Oppføring i drengregisteret og A-post `apparatr.kode15.app` (ordre i
    `deploi-dns`).
 2. **Etappe 1 — register og discovery:** les dagens enheter inn i
