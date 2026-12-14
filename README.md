@@ -13,7 +13,7 @@ når enhetene gjennom `apparatr` (norm «rutr» i `raven-platform/README.md`).
 | Dette repoet på GitHub (privat) | 🌐 Krever innlogging | https://github.com/KODE15AS/apparatr |
 | Web-side for discovery og admin (planlagt) | — | https://apparatr.kode15.app |
 | Øst-Vest-API for andre drenger (planlagt) | 🔒 Kun rutr | http://apparatr.rutr.kode15.app |
-| rutr-gateway (navn, TLS, ruting, drengregisteret) | 🌐 Katalog | https://web-gateway.kode15.app |
+| rutr-gateway (navn, TLS, ruting, drengregisteret) | 🌐 Katalog | https://rutr-gateway.kode15.app |
 
 🌐 = internett · 🔒 = internt
 
