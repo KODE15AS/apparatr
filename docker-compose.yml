@@ -1,0 +1,33 @@
+services:
+  apparatr:
+    build: .
+    image: apparatr:latest
+    container_name: apparatr
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      # 8111: web-siden, bare GET/HEAD (apparatr.kode15.app, lesemodus).
+      # 8112: Øst-Vest-API-et, token på alt unntatt GET /healthz.
+      # Begge lytter på alle nett i containeren, slik at rutr-gateway når dem
+      # over drengr-nett. 8112 publiseres ikke på verten.
+      WEB_PORT: "8111"
+      API_PORT: "8112"
+    ports:
+      - "127.0.0.1:8111:8111"    # lokal verifisering
+    volumes:
+      - ./.data:/data # SQLite: registeret over enhetene
+    networks:
+      drengr-nett: # rutr-gateway: apparatr.kode15.app og apparatr.rutr.kode15.app inn
+      enhetsnett: # kontor-wifi-en (10.10.0.0/24) via FortiGate-policyen for raven
+    labels:
+      raven.project: apparatr
+
+networks:
+  drengr-nett:
+    name: drengr-nett
+    external: true
+  # Eies av apparatr (norm «rutr» regel 4). Opprettet 19.10.2026 som
+  # «docker network create --subnet 172.31.100.0/24 enhetsnett».
+  enhetsnett:
+    name: enhetsnett
+    external: true

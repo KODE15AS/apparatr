@@ -20,4 +20,4 @@ over enhetene, og gir andre drenger tilgang til dem over Øst-Vest (norm
 | Hemmeligheter (enhetspassord o.l.) | `bitvordr` | Levert som filer til `secrets/` |
 
 Behov hos andre drenger meldes som peker i eier-repoets `handover/`.
-Kjøre- og testkommandoer kommer når drengen er bygget.
+Kjøre- og testkommandoer står i `README.md` under «Kjøre og sjekke».

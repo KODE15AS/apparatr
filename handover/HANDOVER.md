@@ -51,6 +51,16 @@ dørene (se `nokkel/docs/hw/`).
    og `drengr-nett` (slik `rutr-gateway` når drengen), tomt enhetsregister, helsesjekk.
    Oppføring i drengregisteret og A-post `apparatr.kode15.app` (ordre i
    `deploi-dns`).
+   - [x] Porter: 8111 web-side (bare GET/HEAD), 8112 Øst-Vest-API (token
+     på alt unntatt `GET /healthz`, 503 til tokenet er levert). Bare
+     `127.0.0.1:8111` publiseres på verten (14.12).
+   - [x] Compose med `drengr-nett` og `enhetsnett`, tomt register i
+     SQLite, Docker-helsesjekk `apparatr helse` (14.12).
+   - [x] A-post `apparatr.kode15.app` finnes (14.12).
+   - [x] Peker til rutr-gateway med port, modus og stier
+     (`rutr-gateway/handover/2026-12-14-peker-fra-apparatr-etappe-0.md`).
+   - [ ] Caddy-blokk (lesemodus) og Øst-Vest-rute i drengregisteret
+     (rutr-gateway).
 2. **Etappe 1 — register og discovery:** les dagens enheter inn i
    registeret; discovery på 10.10.0.0/24 (Shelly mDNS/HTTP, Modbus-probe)
    og visning på web-siden. Admin legger til, navngir og knytter enheter
@@ -68,5 +78,14 @@ dørene (se `nokkel/docs/hw/`).
 - Skal Modbus-styringen av DEFA-laderne bli i `kodelader` (via API-et
   her) eller flyttes hit?
 - Hvor tett skal web-siden kobles til Omada (WifiOmada) for discovery?
-- Tilgangsmodus for web-siden: offentlig med innlogging, lesemodus eller
-  bare Tailscale?
+- ~~Tilgangsmodus for web-siden~~: **lesemodus** (14.12). Styring av
+  enheter skal ikke kunne gjøres fra internett. Gjenstår for etappe 1:
+  hvordan admin nås. Containeren står på `drengr-nett`, så en skrivende
+  lytter der er nåbar for andre drenger (samme grunn som at `bitvordr`
+  står utenfor). Admin må derfor kreve innlogging eller token, ikke bare
+  ligge på en egen port.
+- Funnet 14.12: verken apparatr eller `kodelader-app` når Shelly
+  10.10.0.14:80 eller DEFA 10.10.0.16 og .21 på port 502. Mill
+  10.10.0.22:80 svarer. Shelly-en og DEFA-laderne har dynamiske adresser
+  (DHCP-reservasjonene venter i `fortigate`), så de kan ha fått nye
+  adresser. Discovery i etappe 1 skal finne dem.
